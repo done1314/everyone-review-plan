@@ -1,5 +1,5 @@
-import {createLensMotion,rubberBand,destinationIndex} from './nav-physics.js';
-import {createNavigationOptics} from './navigation-optics.js';
+import {createLensMotion,rubberBand,destinationIndex} from './nav-physics.js?v=7';
+import {createNavigationOptics} from './navigation-optics.js?v=7';
 
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 export function createGlassRail(host,buttons,lens,{initial=0,dock=host.parentElement}={}){

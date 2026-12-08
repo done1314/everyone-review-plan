@@ -1,4 +1,4 @@
-import {createLensRenderer} from './nav-gpu.js';
+import {createLensRenderer} from './nav-gpu.js?v=7';
 const NS='http://www.w3.org/2000/svg';
 const node=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [name,value]of Object.entries(attrs))el.setAttribute(name,value);return el;};
 

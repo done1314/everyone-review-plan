@@ -1,4 +1,4 @@
-import {createGlassRail} from './nav-rail.js';
+import {createGlassRail} from './nav-rail.js?v=7';
 
 const nav = document.querySelector('.bottom-nav');
 const buttons = [...nav.querySelectorAll('.tab')];
