@@ -1,0 +1,159 @@
+/* Clear rails with the edge lighting and moving selection from 循练. */
+:root {
+  --nav-glass-rim: #ffffffa8;
+  --nav-glass-highlight: #ffffffe6;
+  --nav-glass-lowlight: #777d9230;
+  --nav-glass-edge: linear-gradient(140deg, #ffffff80, transparent 35%, #ffffff08 65%, #ffffff50);
+  --nav-lens-surface: linear-gradient(155deg, #ffffff7d, #ffffff28 44%, #e3ecff2e 77%, #ffffff80);
+  --nav-lens-edge: linear-gradient(166deg, #fff3, transparent 25%, transparent 75%, #c5ddff38);
+}
+
+.liquid-filter-defs { position: absolute; overflow: hidden; pointer-events: none; }
+
+.topbar.glass,
+.nav-dock .tabbar.glass {
+  background: transparent;
+  border: 0;
+  box-shadow: 0 8px 30px #26243b16, inset 0 0 0 1px var(--nav-glass-rim),
+    inset 1px 1px 1px var(--nav-glass-highlight), inset -1px -1px 1px var(--nav-glass-lowlight);
+}
+
+.topbar.glass::before,
+.nav-dock .tabbar.glass::before {
+  inset: 0;
+  padding: 3px;
+  background: var(--nav-glass-edge);
+  box-shadow: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+}
+
+@supports (backdrop-filter: url("#navigation-glass-edge")) {
+  .topbar.glass::before,
+  .nav-dock .tabbar.glass::before {
+    backdrop-filter: url("#navigation-glass-edge");
+  }
+}
+
+.topbar.glass::after,
+.nav-dock .tabbar.glass::after {
+  -webkit-filter: none;
+  filter: none;
+  -webkit-backdrop-filter: blur(6px) saturate(1.5);
+  backdrop-filter: blur(6px) saturate(1.5);
+}
+
+.topbar .brand { min-width: 0; }
+.topbar .brand img { flex: none; }
+.topbar .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.nav-dock {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 max(14px, env(safe-area-inset-bottom));
+  width: min(calc(100% - 32px), 370px);
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.nav-dock .tabbar.glass {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  padding: 5px;
+  gap: 0;
+  transform: none;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.nav-dock .tab { min-height: 57px; gap: 3px; font-size: 11px; }
+.nav-dock .tab svg { width: 24px; height: 24px; stroke-width: 1.8; }
+.nav-dock .tab.active svg { stroke-width: 2.1; }
+.nav-dock .tab:active { transform: none; }
+.nav-dock .glass-rail { touch-action: none; user-select: none; }
+.nav-dock .glass-rail .tab { z-index: 2; }
+.nav-dock .glass-rail .tab.active { background: transparent; box-shadow: none; }
+.nav-dock .glass-rail.is-optical .tab.active { color: var(--label-2); }
+
+.nav-dock .nav-selection { display: none; }
+.nav-dock .glass-rail .nav-selection {
+  display: block;
+  position: absolute;
+  inset: 5px auto auto 5px;
+  z-index: 1;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 6px 16px #27365320, 0 1px 3px #1b2b4a15,
+    inset 0 1px 1px var(--nav-glass-highlight), inset 0 -1px 1px #5b6d8d44;
+}
+.nav-dock .glass-rail.is-optical .nav-selection { z-index: 3; }
+.nav-selection::before,
+.nav-selection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.nav-selection::before {
+  background: var(--nav-lens-surface);
+  -webkit-backdrop-filter: blur(4px) saturate(1.75);
+  backdrop-filter: blur(4px) saturate(1.75);
+}
+.nav-selection::after {
+  background: var(--nav-lens-edge);
+  box-shadow: inset 1px 1px 1px var(--nav-glass-highlight), inset -1px -1px 1px #7286a05c;
+}
+.glass-rail.is-animating .nav-selection { will-change: transform; }
+.nav-optics,
+.nav-optics-source {
+  position: absolute;
+  inset: -32px auto auto -32px;
+  z-index: 21;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: none;
+}
+
+.topbar button:focus-visible,
+.nav-dock button:focus-visible {
+  outline: 2px solid var(--tint);
+  outline-offset: -3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nav-glass-rim: #ffffff26;
+    --nav-glass-highlight: #ffffff55;
+    --nav-glass-lowlight: #12172499;
+    --nav-glass-edge: linear-gradient(140deg, #ffffff35, transparent 35%, #ffffff05 65%, #ffffff24);
+    --nav-lens-surface: linear-gradient(155deg, #b5c9f43f, #7d91b02b 44%, #576d9528 77%, #93acd343);
+    --nav-lens-edge: linear-gradient(166deg, #ffffff16, transparent 25%, transparent 75%, #9ac4ff22);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .topbar.glass,
+  .nav-dock .tabbar.glass {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    outline: 1px solid var(--separator);
+  }
+  .topbar.glass::before,
+  .topbar.glass::after,
+  .nav-dock .tabbar.glass::before,
+  .nav-dock .tabbar.glass::after,
+  .nav-selection::after { display: none; }
+  .glass-rail .nav-selection::before {
+    background: var(--separator);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
