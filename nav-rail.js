@@ -10,7 +10,7 @@ export function createGlassRail(host,buttons,lens,{initial=0,dock=host.parentEle
   host.classList.add('glass-rail');lens.inert=true;
   const motion=createLensMotion(0,frame=>{
     lens.style.transform=`translate3d(${frame.x}px,0,0) scale(${frame.scaleX},${frame.scaleY})`;
-    frame.optical=!opaque.matches&&frame.phase!=='settle';
+    frame.optical=frame.phase!=='settle';
     host.classList.toggle('is-optical',frame.optical);
     optics.draw(frame);
     host.classList.toggle('is-animating',frame.moving);host.classList.toggle('is-pressed',frame.held);host.classList.toggle('is-dragging',frame.tracking);

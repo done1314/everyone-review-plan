@@ -16,10 +16,6 @@
 </head>
 <body>
   <svg class="liquid-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="navigation-glass-edge" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="4" result="refraction" />
-      <feDisplacementMap in="SourceGraphic" in2="refraction" scale="5" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
     <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
       <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
@@ -28,7 +24,6 @@
   </svg>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
-  <div class="scroll-edge" aria-hidden="true"></div>
 
   <header class="topbar glass">
     <button class="icon-button" id="todayShortcut" aria-label="回到今天">
@@ -108,8 +103,9 @@
     </section>
   </main>
 
+  <div class="nav-shade" aria-hidden="true"></div>
   <div class="nav-dock">
-  <nav class="tabbar glass" aria-label="主导航">
+  <nav class="bottom-nav glass" aria-label="主导航">
     <span class="nav-selection" aria-hidden="true"></span>
     <button class="tab active" data-view="todayView" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg><span>今天</span></button>
     <button class="tab" data-view="planView"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><span>计划</span></button>
